@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .field_actions_patch import FieldActionsPatch
+from .field_assignment import FieldAssignment
 from .widget_placement import WidgetPlacement
 
 
@@ -28,9 +29,22 @@ class FormFieldDraftPushbutton(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: typing.Optional[FieldAssignment] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     actions: typing.Optional[FieldActionsPatch] = None
     widgets: typing.Optional[typing.List[WidgetPlacement]] = None
+    takes_image: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="takesImage"),
+        pydantic.Field(
+            alias="takesImage",
+            description="Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's `actions.activate` or `actions.mouseUp`.",
+        ),
+    ] = None
+    """
+    Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's `actions.activate` or `actions.mouseUp`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

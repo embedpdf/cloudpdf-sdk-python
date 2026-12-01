@@ -11,6 +11,7 @@ from .widget_actions_patch import WidgetActionsPatch
 from .widget_placement_border_style import WidgetPlacementBorderStyle
 from .widget_placement_box import WidgetPlacementBox
 from .widget_placement_check_style import WidgetPlacementCheckStyle
+from .widget_placement_layout import WidgetPlacementLayout
 from .widget_placement_rect import WidgetPlacementRect
 from .widget_placement_text_align import WidgetPlacementTextAlign
 
@@ -57,6 +58,7 @@ class WidgetPlacement(UniversalBaseModel):
         FieldMetadata(alias="checkStyle"),
         pydantic.Field(alias="checkStyle"),
     ] = None
+    layout: typing.Optional[WidgetPlacementLayout] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

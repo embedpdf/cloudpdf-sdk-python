@@ -7,6 +7,8 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .field_assignment import FieldAssignment
+from .field_signature_lock import FieldSignatureLock
 from .form_field_pushbutton_origin import FormFieldPushbuttonOrigin
 from .form_field_ref import FormFieldRef
 from .form_value_entry import FormValueEntry
@@ -37,7 +39,12 @@ class FormFieldPushbutton(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -57,6 +64,18 @@ class FormFieldPushbutton(UniversalBaseModel):
         typing.Optional[str], FieldMetadata(alias="importedBy"), pydantic.Field(alias="importedBy")
     ] = None
     widgets: typing.List[FormWidget]
+    has_image: typing_extensions.Annotated[bool, FieldMetadata(alias="hasImage"), pydantic.Field(alias="hasImage")]
+    takes_image: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="takesImage"),
+        pydantic.Field(
+            alias="takesImage",
+            description="Whether the push button is an image field, which a person fills with a picture: it has a widget, and every widget's press runs Acrobat's import-icon script (`event.target.buttonImportIcon()`) and nothing else.",
+        ),
+    ]
+    """
+    Whether the push button is an image field, which a person fills with a picture: it has a widget, and every widget's press runs Acrobat's import-icon script (`event.target.buttonImportIcon()`) and nothing else.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

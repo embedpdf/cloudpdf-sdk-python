@@ -425,6 +425,7 @@ if typing.TYPE_CHECKING:
     from .annotation_draft_widget_border_style import AnnotationDraftWidgetBorderStyle
     from .annotation_draft_widget_box import AnnotationDraftWidgetBox
     from .annotation_draft_widget_check_style import AnnotationDraftWidgetCheckStyle
+    from .annotation_draft_widget_layout import AnnotationDraftWidgetLayout
     from .annotation_draft_widget_rect import AnnotationDraftWidgetRect
     from .annotation_draft_widget_reply import AnnotationDraftWidgetReply
     from .annotation_draft_widget_reply_type import AnnotationDraftWidgetReplyType
@@ -1015,10 +1016,12 @@ if typing.TYPE_CHECKING:
         ChangeItem_FormsRemoveWidget,
         ChangeItem_FormsReorderCalculations,
         ChangeItem_FormsReorderWidgets,
+        ChangeItem_FormsRepeat,
         ChangeItem_FormsReset,
         ChangeItem_FormsRestore,
         ChangeItem_FormsRestoreWidget,
         ChangeItem_FormsSetAppearanceText,
+        ChangeItem_FormsSetButtonImage,
         ChangeItem_FormsSetDisplay,
         ChangeItem_FormsSetSignatureAppearance,
         ChangeItem_FormsSetValue,
@@ -1066,10 +1069,15 @@ if typing.TYPE_CHECKING:
     from .change_item_forms_remove_widget import ChangeItemFormsRemoveWidget
     from .change_item_forms_reorder_calculations import ChangeItemFormsReorderCalculations
     from .change_item_forms_reorder_widgets import ChangeItemFormsReorderWidgets
+    from .change_item_forms_repeat import ChangeItemFormsRepeat
+    from .change_item_forms_repeat_as import ChangeItemFormsRepeatAs
+    from .change_item_forms_repeat_dropped_item import ChangeItemFormsRepeatDroppedItem
+    from .change_item_forms_repeat_dropped_item_reason import ChangeItemFormsRepeatDroppedItemReason
     from .change_item_forms_reset import ChangeItemFormsReset
     from .change_item_forms_restore import ChangeItemFormsRestore
     from .change_item_forms_restore_widget import ChangeItemFormsRestoreWidget
     from .change_item_forms_set_appearance_text import ChangeItemFormsSetAppearanceText
+    from .change_item_forms_set_button_image import ChangeItemFormsSetButtonImage
     from .change_item_forms_set_display import ChangeItemFormsSetDisplay
     from .change_item_forms_set_signature_appearance import ChangeItemFormsSetSignatureAppearance
     from .change_item_forms_set_value import ChangeItemFormsSetValue
@@ -1146,8 +1154,10 @@ if typing.TYPE_CHECKING:
         ChangeOp_FormsRemoveWidget,
         ChangeOp_FormsReorderCalculations,
         ChangeOp_FormsReorderWidgets,
+        ChangeOp_FormsRepeat,
         ChangeOp_FormsReset,
         ChangeOp_FormsSetAppearanceText,
+        ChangeOp_FormsSetButtonImage,
         ChangeOp_FormsSetDisplay,
         ChangeOp_FormsSetSignatureAppearance,
         ChangeOp_FormsSetValue,
@@ -1187,8 +1197,14 @@ if typing.TYPE_CHECKING:
     from .change_op_forms_remove_widget import ChangeOpFormsRemoveWidget
     from .change_op_forms_reorder_calculations import ChangeOpFormsReorderCalculations
     from .change_op_forms_reorder_widgets import ChangeOpFormsReorderWidgets
+    from .change_op_forms_repeat import ChangeOpFormsRepeat
+    from .change_op_forms_repeat_as import ChangeOpFormsRepeatAs
+    from .change_op_forms_repeat_pages import ChangeOpFormsRepeatPages
+    from .change_op_forms_repeat_pages_zero import ChangeOpFormsRepeatPagesZero
     from .change_op_forms_reset import ChangeOpFormsReset
     from .change_op_forms_set_appearance_text import ChangeOpFormsSetAppearanceText
+    from .change_op_forms_set_button_image import ChangeOpFormsSetButtonImage
+    from .change_op_forms_set_button_image_resources import ChangeOpFormsSetButtonImageResources
     from .change_op_forms_set_display import ChangeOpFormsSetDisplay
     from .change_op_forms_set_display_display import ChangeOpFormsSetDisplayDisplay
     from .change_op_forms_set_signature_appearance import ChangeOpFormsSetSignatureAppearance
@@ -1550,6 +1566,15 @@ if typing.TYPE_CHECKING:
     from .engine_error_code import EngineErrorCode
     from .error_response import ErrorResponse
     from .field_actions_patch import FieldActionsPatch
+    from .field_assignment import (
+        FieldAssignment,
+        FieldAssignment_Anyone,
+        FieldAssignment_Group,
+        FieldAssignment_Unassigned,
+    )
+    from .field_assignment_anyone import FieldAssignmentAnyone
+    from .field_assignment_group import FieldAssignmentGroup
+    from .field_assignment_unassigned import FieldAssignmentUnassigned
     from .field_lock_spec import FieldLockSpec
     from .field_lock_spec_action import FieldLockSpecAction
     from .field_position import FieldPosition
@@ -1557,6 +1582,8 @@ if typing.TYPE_CHECKING:
     from .field_position_zero import FieldPositionZero
     from .field_script_write import FieldScriptWrite
     from .field_script_write_type import FieldScriptWriteType
+    from .field_signature_lock import FieldSignatureLock
+    from .field_signature_lock_source import FieldSignatureLockSource
     from .folders_create_response import FoldersCreateResponse
     from .folders_create_response_folder import FoldersCreateResponseFolder
     from .folders_get_response import FoldersGetResponse
@@ -2074,6 +2101,7 @@ if typing.TYPE_CHECKING:
     from .widget_annotation_box import WidgetAnnotationBox
     from .widget_annotation_check_style import WidgetAnnotationCheckStyle
     from .widget_annotation_field_kind import WidgetAnnotationFieldKind
+    from .widget_annotation_layout import WidgetAnnotationLayout
     from .widget_annotation_rect import WidgetAnnotationRect
     from .widget_annotation_reply import WidgetAnnotationReply
     from .widget_annotation_reply_type import WidgetAnnotationReplyType
@@ -2085,6 +2113,7 @@ if typing.TYPE_CHECKING:
     from .widget_patch_border_style import WidgetPatchBorderStyle
     from .widget_patch_box import WidgetPatchBox
     from .widget_patch_check_style import WidgetPatchCheckStyle
+    from .widget_patch_layout import WidgetPatchLayout
     from .widget_patch_rect import WidgetPatchRect
     from .widget_patch_reply import WidgetPatchReply
     from .widget_patch_reply_type import WidgetPatchReplyType
@@ -2094,6 +2123,7 @@ if typing.TYPE_CHECKING:
     from .widget_placement_border_style import WidgetPlacementBorderStyle
     from .widget_placement_box import WidgetPlacementBox
     from .widget_placement_check_style import WidgetPlacementCheckStyle
+    from .widget_placement_layout import WidgetPlacementLayout
     from .widget_placement_rect import WidgetPlacementRect
     from .widget_placement_text_align import WidgetPlacementTextAlign
 _dynamic_imports: typing.Dict[str, str] = {
@@ -2361,6 +2391,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AnnotationDraftWidgetBorderStyle": ".annotation_draft_widget_border_style",
     "AnnotationDraftWidgetBox": ".annotation_draft_widget_box",
     "AnnotationDraftWidgetCheckStyle": ".annotation_draft_widget_check_style",
+    "AnnotationDraftWidgetLayout": ".annotation_draft_widget_layout",
     "AnnotationDraftWidgetRect": ".annotation_draft_widget_rect",
     "AnnotationDraftWidgetReply": ".annotation_draft_widget_reply",
     "AnnotationDraftWidgetReplyType": ".annotation_draft_widget_reply_type",
@@ -2885,10 +2916,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ChangeItemFormsRemoveWidget": ".change_item_forms_remove_widget",
     "ChangeItemFormsReorderCalculations": ".change_item_forms_reorder_calculations",
     "ChangeItemFormsReorderWidgets": ".change_item_forms_reorder_widgets",
+    "ChangeItemFormsRepeat": ".change_item_forms_repeat",
+    "ChangeItemFormsRepeatAs": ".change_item_forms_repeat_as",
+    "ChangeItemFormsRepeatDroppedItem": ".change_item_forms_repeat_dropped_item",
+    "ChangeItemFormsRepeatDroppedItemReason": ".change_item_forms_repeat_dropped_item_reason",
     "ChangeItemFormsReset": ".change_item_forms_reset",
     "ChangeItemFormsRestore": ".change_item_forms_restore",
     "ChangeItemFormsRestoreWidget": ".change_item_forms_restore_widget",
     "ChangeItemFormsSetAppearanceText": ".change_item_forms_set_appearance_text",
+    "ChangeItemFormsSetButtonImage": ".change_item_forms_set_button_image",
     "ChangeItemFormsSetDisplay": ".change_item_forms_set_display",
     "ChangeItemFormsSetSignatureAppearance": ".change_item_forms_set_signature_appearance",
     "ChangeItemFormsSetValue": ".change_item_forms_set_value",
@@ -2951,10 +2987,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ChangeItem_FormsRemoveWidget": ".change_item",
     "ChangeItem_FormsReorderCalculations": ".change_item",
     "ChangeItem_FormsReorderWidgets": ".change_item",
+    "ChangeItem_FormsRepeat": ".change_item",
     "ChangeItem_FormsReset": ".change_item",
     "ChangeItem_FormsRestore": ".change_item",
     "ChangeItem_FormsRestoreWidget": ".change_item",
     "ChangeItem_FormsSetAppearanceText": ".change_item",
+    "ChangeItem_FormsSetButtonImage": ".change_item",
     "ChangeItem_FormsSetDisplay": ".change_item",
     "ChangeItem_FormsSetSignatureAppearance": ".change_item",
     "ChangeItem_FormsSetValue": ".change_item",
@@ -2997,8 +3035,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ChangeOpFormsRemoveWidget": ".change_op_forms_remove_widget",
     "ChangeOpFormsReorderCalculations": ".change_op_forms_reorder_calculations",
     "ChangeOpFormsReorderWidgets": ".change_op_forms_reorder_widgets",
+    "ChangeOpFormsRepeat": ".change_op_forms_repeat",
+    "ChangeOpFormsRepeatAs": ".change_op_forms_repeat_as",
+    "ChangeOpFormsRepeatPages": ".change_op_forms_repeat_pages",
+    "ChangeOpFormsRepeatPagesZero": ".change_op_forms_repeat_pages_zero",
     "ChangeOpFormsReset": ".change_op_forms_reset",
     "ChangeOpFormsSetAppearanceText": ".change_op_forms_set_appearance_text",
+    "ChangeOpFormsSetButtonImage": ".change_op_forms_set_button_image",
+    "ChangeOpFormsSetButtonImageResources": ".change_op_forms_set_button_image_resources",
     "ChangeOpFormsSetDisplay": ".change_op_forms_set_display",
     "ChangeOpFormsSetDisplayDisplay": ".change_op_forms_set_display_display",
     "ChangeOpFormsSetSignatureAppearance": ".change_op_forms_set_signature_appearance",
@@ -3058,8 +3102,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ChangeOp_FormsRemoveWidget": ".change_op",
     "ChangeOp_FormsReorderCalculations": ".change_op",
     "ChangeOp_FormsReorderWidgets": ".change_op",
+    "ChangeOp_FormsRepeat": ".change_op",
     "ChangeOp_FormsReset": ".change_op",
     "ChangeOp_FormsSetAppearanceText": ".change_op",
+    "ChangeOp_FormsSetButtonImage": ".change_op",
     "ChangeOp_FormsSetDisplay": ".change_op",
     "ChangeOp_FormsSetSignatureAppearance": ".change_op",
     "ChangeOp_FormsSetValue": ".change_op",
@@ -3323,6 +3369,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EngineErrorCode": ".engine_error_code",
     "ErrorResponse": ".error_response",
     "FieldActionsPatch": ".field_actions_patch",
+    "FieldAssignment": ".field_assignment",
+    "FieldAssignmentAnyone": ".field_assignment_anyone",
+    "FieldAssignmentGroup": ".field_assignment_group",
+    "FieldAssignmentUnassigned": ".field_assignment_unassigned",
+    "FieldAssignment_Anyone": ".field_assignment",
+    "FieldAssignment_Group": ".field_assignment",
+    "FieldAssignment_Unassigned": ".field_assignment",
     "FieldLockSpec": ".field_lock_spec",
     "FieldLockSpecAction": ".field_lock_spec_action",
     "FieldPosition": ".field_position",
@@ -3330,6 +3383,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FieldPositionZero": ".field_position_zero",
     "FieldScriptWrite": ".field_script_write",
     "FieldScriptWriteType": ".field_script_write_type",
+    "FieldSignatureLock": ".field_signature_lock",
+    "FieldSignatureLockSource": ".field_signature_lock_source",
     "FoldersCreateResponse": ".folders_create_response",
     "FoldersCreateResponseFolder": ".folders_create_response_folder",
     "FoldersGetResponse": ".folders_get_response",
@@ -3750,6 +3805,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WidgetAnnotationBox": ".widget_annotation_box",
     "WidgetAnnotationCheckStyle": ".widget_annotation_check_style",
     "WidgetAnnotationFieldKind": ".widget_annotation_field_kind",
+    "WidgetAnnotationLayout": ".widget_annotation_layout",
     "WidgetAnnotationRect": ".widget_annotation_rect",
     "WidgetAnnotationReply": ".widget_annotation_reply",
     "WidgetAnnotationReplyType": ".widget_annotation_reply_type",
@@ -3761,6 +3817,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WidgetPatchBorderStyle": ".widget_patch_border_style",
     "WidgetPatchBox": ".widget_patch_box",
     "WidgetPatchCheckStyle": ".widget_patch_check_style",
+    "WidgetPatchLayout": ".widget_patch_layout",
     "WidgetPatchRect": ".widget_patch_rect",
     "WidgetPatchReply": ".widget_patch_reply",
     "WidgetPatchReplyType": ".widget_patch_reply_type",
@@ -3770,6 +3827,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WidgetPlacementBorderStyle": ".widget_placement_border_style",
     "WidgetPlacementBox": ".widget_placement_box",
     "WidgetPlacementCheckStyle": ".widget_placement_check_style",
+    "WidgetPlacementLayout": ".widget_placement_layout",
     "WidgetPlacementRect": ".widget_placement_rect",
     "WidgetPlacementTextAlign": ".widget_placement_text_align",
 }
@@ -4061,6 +4119,7 @@ __all__ = [
     "AnnotationDraftWidgetBorderStyle",
     "AnnotationDraftWidgetBox",
     "AnnotationDraftWidgetCheckStyle",
+    "AnnotationDraftWidgetLayout",
     "AnnotationDraftWidgetRect",
     "AnnotationDraftWidgetReply",
     "AnnotationDraftWidgetReplyType",
@@ -4585,10 +4644,15 @@ __all__ = [
     "ChangeItemFormsRemoveWidget",
     "ChangeItemFormsReorderCalculations",
     "ChangeItemFormsReorderWidgets",
+    "ChangeItemFormsRepeat",
+    "ChangeItemFormsRepeatAs",
+    "ChangeItemFormsRepeatDroppedItem",
+    "ChangeItemFormsRepeatDroppedItemReason",
     "ChangeItemFormsReset",
     "ChangeItemFormsRestore",
     "ChangeItemFormsRestoreWidget",
     "ChangeItemFormsSetAppearanceText",
+    "ChangeItemFormsSetButtonImage",
     "ChangeItemFormsSetDisplay",
     "ChangeItemFormsSetSignatureAppearance",
     "ChangeItemFormsSetValue",
@@ -4651,10 +4715,12 @@ __all__ = [
     "ChangeItem_FormsRemoveWidget",
     "ChangeItem_FormsReorderCalculations",
     "ChangeItem_FormsReorderWidgets",
+    "ChangeItem_FormsRepeat",
     "ChangeItem_FormsReset",
     "ChangeItem_FormsRestore",
     "ChangeItem_FormsRestoreWidget",
     "ChangeItem_FormsSetAppearanceText",
+    "ChangeItem_FormsSetButtonImage",
     "ChangeItem_FormsSetDisplay",
     "ChangeItem_FormsSetSignatureAppearance",
     "ChangeItem_FormsSetValue",
@@ -4697,8 +4763,14 @@ __all__ = [
     "ChangeOpFormsRemoveWidget",
     "ChangeOpFormsReorderCalculations",
     "ChangeOpFormsReorderWidgets",
+    "ChangeOpFormsRepeat",
+    "ChangeOpFormsRepeatAs",
+    "ChangeOpFormsRepeatPages",
+    "ChangeOpFormsRepeatPagesZero",
     "ChangeOpFormsReset",
     "ChangeOpFormsSetAppearanceText",
+    "ChangeOpFormsSetButtonImage",
+    "ChangeOpFormsSetButtonImageResources",
     "ChangeOpFormsSetDisplay",
     "ChangeOpFormsSetDisplayDisplay",
     "ChangeOpFormsSetSignatureAppearance",
@@ -4758,8 +4830,10 @@ __all__ = [
     "ChangeOp_FormsRemoveWidget",
     "ChangeOp_FormsReorderCalculations",
     "ChangeOp_FormsReorderWidgets",
+    "ChangeOp_FormsRepeat",
     "ChangeOp_FormsReset",
     "ChangeOp_FormsSetAppearanceText",
+    "ChangeOp_FormsSetButtonImage",
     "ChangeOp_FormsSetDisplay",
     "ChangeOp_FormsSetSignatureAppearance",
     "ChangeOp_FormsSetValue",
@@ -5023,6 +5097,13 @@ __all__ = [
     "EngineErrorCode",
     "ErrorResponse",
     "FieldActionsPatch",
+    "FieldAssignment",
+    "FieldAssignmentAnyone",
+    "FieldAssignmentGroup",
+    "FieldAssignmentUnassigned",
+    "FieldAssignment_Anyone",
+    "FieldAssignment_Group",
+    "FieldAssignment_Unassigned",
     "FieldLockSpec",
     "FieldLockSpecAction",
     "FieldPosition",
@@ -5030,6 +5111,8 @@ __all__ = [
     "FieldPositionZero",
     "FieldScriptWrite",
     "FieldScriptWriteType",
+    "FieldSignatureLock",
+    "FieldSignatureLockSource",
     "FoldersCreateResponse",
     "FoldersCreateResponseFolder",
     "FoldersGetResponse",
@@ -5450,6 +5533,7 @@ __all__ = [
     "WidgetAnnotationBox",
     "WidgetAnnotationCheckStyle",
     "WidgetAnnotationFieldKind",
+    "WidgetAnnotationLayout",
     "WidgetAnnotationRect",
     "WidgetAnnotationReply",
     "WidgetAnnotationReplyType",
@@ -5461,6 +5545,7 @@ __all__ = [
     "WidgetPatchBorderStyle",
     "WidgetPatchBox",
     "WidgetPatchCheckStyle",
+    "WidgetPatchLayout",
     "WidgetPatchRect",
     "WidgetPatchReply",
     "WidgetPatchReplyType",
@@ -5470,6 +5555,7 @@ __all__ = [
     "WidgetPlacementBorderStyle",
     "WidgetPlacementBox",
     "WidgetPlacementCheckStyle",
+    "WidgetPlacementLayout",
     "WidgetPlacementRect",
     "WidgetPlacementTextAlign",
 ]

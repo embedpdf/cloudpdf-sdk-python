@@ -18,6 +18,8 @@ from .change_item_annotations_copy_ref_map_item import ChangeItemAnnotationsCopy
 from .change_item_annotations_update_appearance import ChangeItemAnnotationsUpdateAppearance
 from .change_item_forms_copy_dropped_item import ChangeItemFormsCopyDroppedItem
 from .change_item_forms_copy_ref_map_item import ChangeItemFormsCopyRefMapItem
+from .change_item_forms_repeat_as import ChangeItemFormsRepeatAs
+from .change_item_forms_repeat_dropped_item import ChangeItemFormsRepeatDroppedItem
 from .change_item_forms_update_widget_appearance import ChangeItemFormsUpdateWidgetAppearance
 from .change_item_pages_set_scale_measure import ChangeItemPagesSetScaleMeasure
 from .change_item_skipped_op import ChangeItemSkippedOp
@@ -270,6 +272,30 @@ class ChangeItem_FormsCopy(UniversalBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ChangeItem_FormsRepeat(UniversalBaseModel):
+    type: typing.Literal["forms.repeat"] = "forms.repeat"
+    undone: typing.Optional[bool] = None
+    as_: typing_extensions.Annotated[ChangeItemFormsRepeatAs, FieldMetadata(alias="as"), pydantic.Field(alias="as")]
+    fields: typing.List[FormField]
+    widgets: typing.List[WidgetAnnotation]
+    dropped: typing.List[ChangeItemFormsRepeatDroppedItem]
+    calculation_order: typing_extensions.Annotated[
+        typing.Optional[typing.List[FormFieldRef]],
+        FieldMetadata(alias="calculationOrder"),
+        pydantic.Field(alias="calculationOrder"),
+    ] = None
+    meta: FormMutationMeta
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ChangeItem_FormsUpdate(UniversalBaseModel):
     type: typing.Literal["forms.update"] = "forms.update"
     skipped: typing.Optional[typing.List[str]] = None
@@ -329,6 +355,27 @@ class ChangeItem_FormsRestore(UniversalBaseModel):
 
 class ChangeItem_FormsSetSignatureAppearance(UniversalBaseModel):
     type: typing.Literal["forms.setSignatureAppearance"] = "forms.setSignatureAppearance"
+    field: FormField
+    widgets: typing.List[WidgetAnnotation]
+    calculation_order: typing_extensions.Annotated[
+        typing.Optional[typing.List[FormFieldRef]],
+        FieldMetadata(alias="calculationOrder"),
+        pydantic.Field(alias="calculationOrder"),
+    ] = None
+    meta: FormMutationMeta
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ChangeItem_FormsSetButtonImage(UniversalBaseModel):
+    type: typing.Literal["forms.setButtonImage"] = "forms.setButtonImage"
     field: FormField
     widgets: typing.List[WidgetAnnotation]
     calculation_order: typing_extensions.Annotated[
@@ -768,10 +815,12 @@ ChangeItem = typing_extensions.Annotated[
         ChangeItem_FormsReset,
         ChangeItem_FormsCreate,
         ChangeItem_FormsCopy,
+        ChangeItem_FormsRepeat,
         ChangeItem_FormsUpdate,
         ChangeItem_FormsDelete,
         ChangeItem_FormsRestore,
         ChangeItem_FormsSetSignatureAppearance,
+        ChangeItem_FormsSetButtonImage,
         ChangeItem_FormsAddWidget,
         ChangeItem_FormsRemoveWidget,
         ChangeItem_FormsDeleteWidget,

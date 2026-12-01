@@ -112,6 +112,7 @@ from .annotation_draft_widget_blend_mode import AnnotationDraftWidgetBlendMode
 from .annotation_draft_widget_border_style import AnnotationDraftWidgetBorderStyle
 from .annotation_draft_widget_box import AnnotationDraftWidgetBox
 from .annotation_draft_widget_check_style import AnnotationDraftWidgetCheckStyle
+from .annotation_draft_widget_layout import AnnotationDraftWidgetLayout
 from .annotation_draft_widget_rect import AnnotationDraftWidgetRect
 from .annotation_draft_widget_reply import AnnotationDraftWidgetReply
 from .annotation_draft_widget_text_align import AnnotationDraftWidgetTextAlign
@@ -1822,6 +1823,7 @@ class AnnotationDraft_Widget(UniversalBaseModel):
         FieldMetadata(alias="checkStyle"),
         pydantic.Field(alias="checkStyle"),
     ] = None
+    layout: typing.Optional[AnnotationDraftWidgetLayout] = None
     field: typing.Optional[typing.Any] = None
     field_kind: typing_extensions.Annotated[
         typing.Optional[typing.Any], FieldMetadata(alias="fieldKind"), pydantic.Field(alias="fieldKind")
