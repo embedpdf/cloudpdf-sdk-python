@@ -11,6 +11,7 @@ from .widget_patch_blend_mode import WidgetPatchBlendMode
 from .widget_patch_border_style import WidgetPatchBorderStyle
 from .widget_patch_box import WidgetPatchBox
 from .widget_patch_check_style import WidgetPatchCheckStyle
+from .widget_patch_layout import WidgetPatchLayout
 from .widget_patch_rect import WidgetPatchRect
 from .widget_patch_reply import WidgetPatchReply
 from .widget_patch_subtype import WidgetPatchSubtype
@@ -115,6 +116,7 @@ class WidgetPatch(UniversalBaseModel):
     check_style: typing_extensions.Annotated[
         typing.Optional[WidgetPatchCheckStyle], FieldMetadata(alias="checkStyle"), pydantic.Field(alias="checkStyle")
     ] = None
+    layout: typing.Optional[WidgetPatchLayout] = None
     field: typing.Optional[typing.Any] = None
     field_kind: typing_extensions.Annotated[
         typing.Optional[typing.Any], FieldMetadata(alias="fieldKind"), pydantic.Field(alias="fieldKind")

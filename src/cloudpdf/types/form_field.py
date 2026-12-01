@@ -9,6 +9,8 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .field_assignment import FieldAssignment
+from .field_signature_lock import FieldSignatureLock
 from .form_field_checkbox_origin import FormFieldCheckboxOrigin
 from .form_field_checkbox_widgets_item import FormFieldCheckboxWidgetsItem
 from .form_field_combobox_options_item import FormFieldComboboxOptionsItem
@@ -56,7 +58,12 @@ class FormField_Text(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -126,7 +133,12 @@ class FormField_Checkbox(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -149,6 +161,9 @@ class FormField_Checkbox(UniversalBaseModel):
     checked: bool
     export_value: typing_extensions.Annotated[
         str, FieldMetadata(alias="exportValue"), pydantic.Field(alias="exportValue")
+    ]
+    has_values_list: typing_extensions.Annotated[
+        bool, FieldMetadata(alias="hasValuesList"), pydantic.Field(alias="hasValuesList")
     ]
 
     if IS_PYDANTIC_V2:
@@ -189,7 +204,12 @@ class FormField_Radio(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -215,6 +235,9 @@ class FormField_Radio(UniversalBaseModel):
     ]
     no_toggle_to_off: typing_extensions.Annotated[
         bool, FieldMetadata(alias="noToggleToOff"), pydantic.Field(alias="noToggleToOff")
+    ]
+    has_values_list: typing_extensions.Annotated[
+        bool, FieldMetadata(alias="hasValuesList"), pydantic.Field(alias="hasValuesList")
     ]
 
     if IS_PYDANTIC_V2:
@@ -255,7 +278,12 @@ class FormField_Combobox(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -321,7 +349,12 @@ class FormField_Listbox(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -391,7 +424,12 @@ class FormField_Pushbutton(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -411,6 +449,10 @@ class FormField_Pushbutton(UniversalBaseModel):
         typing.Optional[str], FieldMetadata(alias="importedBy"), pydantic.Field(alias="importedBy")
     ] = None
     widgets: typing.List[FormWidget]
+    has_image: typing_extensions.Annotated[bool, FieldMetadata(alias="hasImage"), pydantic.Field(alias="hasImage")]
+    takes_image: typing_extensions.Annotated[
+        bool, FieldMetadata(alias="takesImage"), pydantic.Field(alias="takesImage")
+    ]
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -450,7 +492,12 @@ class FormField_Signature(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -509,7 +556,12 @@ class FormField_Unknown(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None

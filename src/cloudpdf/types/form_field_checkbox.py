@@ -7,6 +7,8 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .field_assignment import FieldAssignment
+from .field_signature_lock import FieldSignatureLock
 from .form_field_checkbox_origin import FormFieldCheckboxOrigin
 from .form_field_checkbox_widgets_item import FormFieldCheckboxWidgetsItem
 from .form_field_ref import FormFieldRef
@@ -37,7 +39,12 @@ class FormFieldCheckbox(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None
@@ -61,6 +68,17 @@ class FormFieldCheckbox(UniversalBaseModel):
     export_value: typing_extensions.Annotated[
         str, FieldMetadata(alias="exportValue"), pydantic.Field(alias="exportValue")
     ]
+    has_values_list: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="hasValuesList"),
+        pydantic.Field(
+            alias="hasValuesList",
+            description="Whether the field names its widgets' values in a list (`/Opt`), as Acrobat does for values that repeat or aren't plain names: each widget's `exportValue` is then the list's entry at its place, and its `onState` only a key.",
+        ),
+    ]
+    """
+    Whether the field names its widgets' values in a list (`/Opt`), as Acrobat does for values that repeat or aren't plain names: each widget's `exportValue` is then the list's entry at its place, and its `onState` only a key.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

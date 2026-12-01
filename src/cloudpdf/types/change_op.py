@@ -19,6 +19,9 @@ from .change_op_annotations_create_resources import ChangeOpAnnotationsCreateRes
 from .change_op_annotations_update_resources import ChangeOpAnnotationsUpdateResources
 from .change_op_attachments_create_resources import ChangeOpAttachmentsCreateResources
 from .change_op_forms_copy_offset import ChangeOpFormsCopyOffset
+from .change_op_forms_repeat_as import ChangeOpFormsRepeatAs
+from .change_op_forms_repeat_pages import ChangeOpFormsRepeatPages
+from .change_op_forms_set_button_image_resources import ChangeOpFormsSetButtonImageResources
 from .change_op_forms_set_display_display import ChangeOpFormsSetDisplayDisplay
 from .change_op_forms_set_signature_appearance_resources import ChangeOpFormsSetSignatureAppearanceResources
 from .change_op_pages_insert_blank_spec import ChangeOpPagesInsertBlankSpec
@@ -229,6 +232,27 @@ class ChangeOp_FormsCopy(UniversalBaseModel):
             extra = pydantic.Extra.allow
 
 
+class ChangeOp_FormsRepeat(UniversalBaseModel):
+    type: typing.Literal["forms.repeat"] = "forms.repeat"
+    field: FormFieldRef
+    pages: ChangeOpFormsRepeatPages
+    as_: typing_extensions.Annotated[
+        typing.Optional[ChangeOpFormsRepeatAs], FieldMetadata(alias="as"), pydantic.Field(alias="as")
+    ] = None
+    object_numbers: typing_extensions.Annotated[
+        typing.Optional[typing.List[int]], FieldMetadata(alias="objectNumbers"), pydantic.Field(alias="objectNumbers")
+    ] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class ChangeOp_FormsUpdate(UniversalBaseModel):
     type: typing.Literal["forms.update"] = "forms.update"
     field: FormFieldRef
@@ -362,6 +386,21 @@ class ChangeOp_FormsSetSignatureAppearance(UniversalBaseModel):
     type: typing.Literal["forms.setSignatureAppearance"] = "forms.setSignatureAppearance"
     field: FormFieldRef
     resources: ChangeOpFormsSetSignatureAppearanceResources
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ChangeOp_FormsSetButtonImage(UniversalBaseModel):
+    type: typing.Literal["forms.setButtonImage"] = "forms.setButtonImage"
+    field: FormFieldRef
+    resources: ChangeOpFormsSetButtonImageResources
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -623,6 +662,7 @@ ChangeOp = typing_extensions.Annotated[
         ChangeOp_FormsReset,
         ChangeOp_FormsCreate,
         ChangeOp_FormsCopy,
+        ChangeOp_FormsRepeat,
         ChangeOp_FormsUpdate,
         ChangeOp_FormsDelete,
         ChangeOp_FormsAddWidget,
@@ -632,6 +672,7 @@ ChangeOp = typing_extensions.Annotated[
         ChangeOp_FormsReorderWidgets,
         ChangeOp_FormsUpdateWidget,
         ChangeOp_FormsSetSignatureAppearance,
+        ChangeOp_FormsSetButtonImage,
         ChangeOp_MetadataUpdate,
         ChangeOp_MetadataUpdateCustom,
         ChangeOp_OutlineCreate,

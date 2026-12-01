@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .field_actions_patch import FieldActionsPatch
+from .field_assignment import FieldAssignment
 from .widget_placement import WidgetPlacement
 
 
@@ -28,7 +29,9 @@ class FormFieldDraftCheckbox(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: typing.Optional[FieldAssignment] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     actions: typing.Optional[FieldActionsPatch] = None
     widgets: typing.Optional[typing.List[WidgetPlacement]] = None
 

@@ -7,6 +7,8 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .field_assignment import FieldAssignment
+from .field_signature_lock import FieldSignatureLock
 from .form_field_listbox_options_item import FormFieldListboxOptionsItem
 from .form_field_listbox_origin import FormFieldListboxOrigin
 from .form_field_ref import FormFieldRef
@@ -38,7 +40,12 @@ class FormFieldListbox(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: FieldAssignment
+    locked_by: typing_extensions.Annotated[
+        typing.Optional[FieldSignatureLock], FieldMetadata(alias="lockedBy"), pydantic.Field(alias="lockedBy")
+    ] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     created_by: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
     ] = None

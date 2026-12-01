@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .field_actions_patch import FieldActionsPatch
+from .field_assignment import FieldAssignment
 from .form_field_format_writable import FormFieldFormatWritable
 from .form_field_patch_default_value import FormFieldPatchDefaultValue
 from .form_field_patch_kind import FormFieldPatchKind
@@ -31,7 +32,9 @@ class FormFieldPatch(UniversalBaseModel):
     group_id: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="groupId"), pydantic.Field(alias="groupId")
     ] = None
+    assignment: typing.Optional[FieldAssignment] = None
     purpose: typing.Optional[str] = None
+    placeholder: typing.Optional[str] = None
     actions: typing.Optional[FieldActionsPatch] = None
     kind: typing.Optional[FormFieldPatchKind] = None
     default_value: typing_extensions.Annotated[
@@ -57,6 +60,17 @@ class FormFieldPatch(UniversalBaseModel):
     ] = None
     options: typing.Optional[typing.List[FormFieldPatchOptionsItem]] = None
     format: typing.Optional[FormFieldFormatWritable] = None
+    takes_image: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="takesImage"),
+        pydantic.Field(
+            alias="takesImage",
+            description="A push button's: `true` makes it an image field, writing Acrobat's import-icon script as the activation action of each widget whose press does nothing, and is refused while a widget's press runs another action. `false` takes the script off each widget whose press is exactly it.",
+        ),
+    ] = None
+    """
+    A push button's: `true` makes it an image field, writing Acrobat's import-icon script as the activation action of each widget whose press does nothing, and is refused while a widget's press runs another action. `false` takes the script off each widget whose press is exactly it.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

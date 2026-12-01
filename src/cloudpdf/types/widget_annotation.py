@@ -16,6 +16,7 @@ from .widget_annotation_border_style import WidgetAnnotationBorderStyle
 from .widget_annotation_box import WidgetAnnotationBox
 from .widget_annotation_check_style import WidgetAnnotationCheckStyle
 from .widget_annotation_field_kind import WidgetAnnotationFieldKind
+from .widget_annotation_layout import WidgetAnnotationLayout
 from .widget_annotation_rect import WidgetAnnotationRect
 from .widget_annotation_reply import WidgetAnnotationReply
 from .widget_annotation_subtype import WidgetAnnotationSubtype
@@ -116,6 +117,7 @@ class WidgetAnnotation(UniversalBaseModel):
         FieldMetadata(alias="checkStyle"),
         pydantic.Field(alias="checkStyle"),
     ] = None
+    layout: typing.Optional[WidgetAnnotationLayout] = None
     field: typing.Optional[FormFieldRef] = None
     field_kind: typing_extensions.Annotated[
         WidgetAnnotationFieldKind,
