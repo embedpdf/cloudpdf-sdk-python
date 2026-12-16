@@ -7,9 +7,9 @@
     "client_class_name": "CloudPDFClient",
     "environment_class_name": "CloudPDFEnvironment"
   },
-  "originGitCommit": "2e16e7dca3c653cedfe967bbc01338eec330d1f4",
+  "originGitCommit": "c86259b4e97d1e3a4da8d6095dfcbbde7fa1d424",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "3.7.0",
+  "requestedVersion": "3.8.0",
   "ciProvider": "github"
 }
